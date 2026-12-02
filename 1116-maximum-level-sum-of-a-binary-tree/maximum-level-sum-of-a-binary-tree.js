@@ -14,7 +14,9 @@ var maxLevelSum = function (root) {
     let queue = [];
     let pointer = 0;
     let sumOfLevel = [];
-    let level = 1
+    let level = 1;
+    let resultLevel = 1;
+    let maxSum = -Infinity;
 
     if (root === null) {
         return
@@ -24,6 +26,7 @@ var maxLevelSum = function (root) {
     while (pointer < queue.length) {
         let queueSize = queue.length - pointer;
         let sum = 0;
+
         for (let i = 0; i < queueSize; i++) {
             let currentNode = queue[pointer];
             if (currentNode.left) {
@@ -35,15 +38,14 @@ var maxLevelSum = function (root) {
             sum += currentNode.val;
             pointer++
         }
+        if (maxSum < sum) {
+            maxSum = sum;
+            resultLevel = level
+        }
         sumOfLevel.push({ sum, level });
         sum = 0;
-        level++
+        level++;
     }
-    let result = sumOfLevel[0];
-    for (let j = 0; j < sumOfLevel.length; j++) {
-        if (result.sum < sumOfLevel[j].sum) {
-            result = sumOfLevel[j]
-        }
-    }
-    return result.level;
+
+    return resultLevel;
 };
