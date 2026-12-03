@@ -33,7 +33,6 @@ var zigzagLevelOrder = function (root) {
                 queue.push(currentNode.right)
             }
             subArray.push(currentNode.val);
-            console.log(subArray, "thios is subarray")
             pointer++
         }
         if (level % 2 === 1) {
