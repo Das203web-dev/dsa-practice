@@ -10,19 +10,38 @@
  * @param {TreeNode} root
  * @return {number[]}
  */
+// var preorderTraversal = function (root) {
+//     let result = [];
+//     if (root === null) {
+//         return result
+//     }
+//     result.push(root.val);
+//     let left = preorderTraversal(root.left);
+//     for (let i = 0; i < left.length; i++) {
+//         result.push(left[i])
+//     }
+//     let right = preorderTraversal(root.right);
+//     for (let j = 0; j < right.length; j++) {
+//         result.push(right[j])
+//     }
+//     return result
+// };
 var preorderTraversal = function (root) {
     let result = [];
+    let stack = []
     if (root === null) {
-        return result
+        return result;
     }
-    result.push(root.val);
-    let left = preorderTraversal(root.left);
-    for (let i = 0; i < left.length; i++) {
-        result.push(left[i])
-    }
-    let right = preorderTraversal(root.right);
-    for (let j = 0; j < right.length; j++) {
-        result.push(right[j])
+    stack.push(root);
+    while (stack.length > 0) {
+        let currentNode = stack.pop();
+        result.push(currentNode.val)
+        if (currentNode.right) {
+            stack.push(currentNode.right)
+        }
+        if (currentNode.left) {
+            stack.push(currentNode.left)
+        }
     }
     return result
 };
